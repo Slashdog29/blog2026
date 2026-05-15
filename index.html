@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Módulos Educativos · Funciones Generatrices</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'no-mathjax'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f1f5f9;
+            color: #0a0f2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .modulo-menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 43, 64, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .modulo-menu .menu-title {
+            color: #facc15;
+            font-weight: 700;
+            margin-right: 1rem;
+            font-size: 1rem;
+            letter-spacing: -0.3px;
+        }
+        .modulo-menu a {
+            text-decoration: none;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #f1f5f9;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .modulo-menu a i {
+            font-size: 0.9rem;
+            color: #facc15;
+        }
+        .modulo-menu a:hover {
+            background: #facc15;
+            color: #0b2b40;
+            transform: translateY(-2px);
+        }
+        .modulo-menu a:hover i {
+            color: #0b2b40;
+        }
+        /* indicador de sección activa (opcional) */
+        .modulo-menu a.active {
+            background: #facc15;
+            color: #0b2b40;
+            border-color: #facc15;
+            font-weight: 600;
+        }
+        .modulo-menu a.active i {
+            color: #0b2b40;
+        }
+
+        @media (max-width: 780px) {
+            .modulo-menu { padding: 0.6rem 1rem; gap: 0.4rem; }
+            .modulo-menu a { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
+            .menu-title { font-size: 0.8rem; margin-right: 0.2rem; }
+        }
+
+        .hero-professional {
+            background: linear-gradient(105deg, #0B2B40 0%, #123e5c 100%);
+            color: white;
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #facc15;
+        }
+        .hero-professional h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+        }
+        .hero-professional h1 i {
+            color: #facc15;
+            margin-right: 12px;
+        }
+        .hero-professional p {
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        .hero-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .main-container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .modulo-card {
+            background: white;
+            border-radius: 1.75rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+            overflow: hidden;
+            transition: transform 0.1s;
+            scroll-margin-top: 80px;
+        }
+        .modulo-header {
+            background: linear-gradient(95deg, #f9fbfe, #ffffff);
+            padding: 1.2rem 2rem;
+            border-bottom: 2px solid #eef2ff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .modulo-num {
+            background: #1e40af;
+            color: white;
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.2);
+        }
+        .modulo-header h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 0;
+            color: #0f172a;
+        }
+        .modulo-header i {
+            color: #3b82f6;
+            font-size: 1.8rem;
+        }
+        .modulo-body {
+            padding: 2rem;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .ejemplo-box {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.2rem;
+            margin: 1rem 0;
+        }
+        .formula-card {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid #cbd5e1;
+        }
+        .badge-mod {
+            background: #eef2ff;
+            color: #1e40af;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        .icon-placeholder {
+            background: #eef2ff;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            text-align: center;
+            color: #2563eb;
+            font-weight: 500;
+            border: 1px dashed #b9d0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        footer {
+            background: #0b2b40;
+            color: #cbd5e6;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top-left-radius: 2rem;
+            border-top-right-radius: 2rem;
+        }
+        footer .btn-footer {
+            background: #facc15;
+            color: #0f172a;
+            padding: 0.6rem 1.8rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+        footer .btn-footer:hover {
+            background: #eab308;
+            transform: scale(1.02);
+        }
+        @media (max-width: 780px) {
+            .grid-2col { grid-template-columns: 1fr; }
+            .modulo-header h2 { font-size: 1.3rem; }
+            .modulo-header { padding: 1rem; }
+            .modulo-body { padding: 1.2rem; }
+        }
+        .lista-temas {
+            list-style: none;
+            padding-left: 0;
+        }
+        .lista-temas li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .lista-temas li:before {
+            content: "▹";
+            color: #2563eb;
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="modulo-menu">
+    <span class="menu-title"><i class="fas fa-layer-group"></i> Módulos:</span>
+    <a href="#mod-definicion" data-module="definicion"><i class="fas fa-book"></i> 1. Definición</a>
+    <a href="#mod-ejemplos" data-module="ejemplos"><i class="fas fa-chart-line"></i> 2. Ejemplos</a>
+    <a href="#mod-tecnicas" data-module="tecnicas"><i class="fas fa-cogs"></i> 3. Técnicas</a>
+    <a href="#mod-particiones" data-module="particiones"><i class="fas fa-puzzle-piece"></i> 4. Particiones</a>
+    <a href="#mod-exponencial" data-module="exponencial"><i class="fas fa-chart-simple"></i> 5. EGF</a>
+    <a href="#mod-operador" data-module="operador"><i class="fas fa-calculator"></i> 6. Operador</a>
+</div>
+
+<header class="hero-professional">
+    <h1><i class="fas fa-cubes"></i> Funciones Generatrices · Módulos Avanzados</h1>
+    <p>Grupo 6 - Semestre IV, Sección II | Ingeniería Informática</p>
+    <div class="hero-badge"><i class="fas fa-microchip"></i> Serie formal, combinatoria, recurrencias y aplicaciones</div>
+</header>
+
+<div class="main-container">
+    <div id="mod-definicion" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">1</div>
+            <i class="fas fa-brain"></i>
+            <h2>Definición formal · Función Generatriz Ordinaria</h2>
+        </div>
+        <div class="modulo-body">
+            <p>Dada una sucesión $\{a_n\}_{n\ge 0}$ (con $a_n \in \mathbb{R}$ o $\mathbb{C}$), su <strong>función generatriz ordinaria (OGF)</strong> es la serie formal de potencias:</p>
+            <div class="formula-card">$$ A(x) = \sum_{n=0}^{\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \cdots $$</div>
+            <p>Esta representación <strong>codifica toda la sucesión</strong> en una única expresión algebraica. Permite usar operaciones como suma, producto, derivación para resolver recurrencias y problemas combinatorios. No requiere convergencia puntual: se trabaja en el anillo $\mathbb{R}[[x]]$.</p>
+            <div class="icon-placeholder"><i class="fas fa-chalkboard-user fa-2x"></i> <span><strong>Aplicación estrella:</strong> Resolución de recurrencias lineales, número de formas de dar cambio, particiones, árboles binarios, etc.</span></div>
+        </div>
+    </div>
+
+    <div id="mod-ejemplos" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">2</div>
+            <i class="fas fa-chart-simple"></i>
+            <h2>Ejemplos fundamentales</h2>
+        </div>
+        <div class="modulo-body">
+            <div class="grid-2col">
+                <div class="ejemplo-box">
+                    <h3><i class="fas fa-equals"></i> Sucesión constante $a_n = 1$</h3>
+                    <p>La función generatriz es la serie geométrica:</p>
+                    <div class="formula-card">$$ A(x) = 1 + x + x^2 + x^3 + \cdots = \frac{1}{1-x} $$</div>
+                    <p>Cada coeficiente vale 1, representando una sucesión constante. Es la base de muchas construcciones.</p>
+                    <div class="badge-mod">$[x^n]A(x)=1$</div>
+                </div>
+                <div class="ejemplo-box">
+                    <h3><i class="fas fa-sort-numeric-up-alt"></i> Sucesión aritmética $a_n = n$</h3>
+                    <p>Mediante derivación formal de la serie geométrica:</p>
+                    <div class="formula-card">$$ \sum_{n\ge 0} n x^n = \frac{x}{(1-x)^2} = x + 2x^2 + 3x^3 + 4x^4 + \cdots $$</div>
+                    <p>Coeficientes $a_n = n$. Útil para modelar sumas lineales y momentos.</p>
+                    <div class="badge-mod">$[x^n]A(x)=n$</div>
+                </div>
+            </div>
+            <hr>
+            <p><i class="fas fa-lightbulb"></i> <strong>Interpretación:</strong> Las funciones generatrices convierten problemas de conteo en funciones racionales. Estos dos ejemplos son la base para construir funciones más complejas mediante combinaciones algebraicas.</p>
+        </div>
+    </div>
+
+    <div id="mod-tecnicas" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">3</div>
+            <i class="fas fa-cogs"></i>
+            <h2>Técnicas avanzadas de cálculo</h2>
+        </div>
+        <div class="modulo-body">
+            <div class="grid-2col">
+                <div>
+                    <h3><i class="fas fa-plus-circle"></i> Manipulación algebraica</h3>
+                    <p>Suma y producto de series corresponden a suma y convolución de sucesiones:</p>
+                    <div class="formula-card">$$ \left(\sum a_n x^n\right)\left(\sum b_n x^n\right) = \sum_{n\ge0} \left(\sum_{k=0}^{n} a_k b_{n-k}\right) x^n $$</div>
+                </div>
+                <div>
+                    <h3><i class="fas fa-chart-line"></i> Derivación / Integración formal</h3>
+                    <p>Si $A(x)=\sum a_n x^n$, entonces $A'(x)=\sum (n+1)a_{n+1}x^n$. Permite desplazar índices.</p>
+                    <div class="formula-card">$$ \frac{d}{dx}\left(\frac{1}{1-x}\right) = \frac{1}{(1-x)^2} = \sum_{n\ge0} (n+1)x^n $$</div>
+                </div>
+            </div>
+            <hr>
+            <div class="grid-2col">
+                <div>
+                    <h3><i class="fas fa-times-circle"></i> Producto de funciones generatrices</h3>
+                    <p>Modela combinaciones independientes. Ejemplo: si $A(x)$ genera formas de elegir objetos de tipo A y $B(x)$ de tipo B, entonces $A(x)B(x)$ genera las formas de elegir una composición de ambos.</p>
+                </div>
+                <div>
+                    <h3><i class="fas fa-search"></i> Comparación de coeficientes</h3>
+                    <p>El operador $[x^n]$ extrae el coeficiente. Esencial para resolver ecuaciones funcionales.</p>
+                    <div class="badge-mod">Ejemplo: $[x^n] \frac{1}{(1-x)^k} = \binom{n+k-1}{k-1}$</div>
+                </div>
+            </div>
+            <div class="icon-placeholder" style="margin-top: 1rem;"><i class="fas fa-microscope"></i> Estas técnicas convierten recurrencias en ecuaciones algebraicas, simplificando drásticamente el análisis.</div>
+        </div>
+    </div>
+
+    <div id="mod-particiones" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">4</div>
+            <i class="fas fa-cubes"></i>
+            <h2>Partición de enteros · Función generatriz de Euler</h2>
+        </div>
+        <div class="modulo-body">
+            <p>Una partición de un entero $n$ es una suma de enteros positivos sin importar el orden. El número de particiones $p(n)$ tiene función generatriz:</p>
+            <div class="formula-card">$$ P(x) = \prod_{k=1}^{\infty} \frac{1}{1-x^k} = \frac{1}{(1-x)(1-x^2)(1-x^3)\cdots} $$</div>
+            <p>El coeficiente $[x^n]P(x)$ es exactamente $p(n)$. Esta identidad fue descubierta por Euler y conecta la teoría de números con series formales.</p>
+            <div class="ejemplo-box">
+                <h4><i class="fas fa-list-ul"></i> Ejemplo concreto: particiones de $n=4$</h4>
+                <p>Las 5 particiones de 4: $4,\;3+1,\;2+2,\;2+1+1,\;1+1+1+1$. Verificamos que $p(4)=5$.</p>
+                <div class="formula-card">Expansión inicial: $P(x)=1+x+2x^2+3x^3+5x^4+7x^5+\dots$</div>
+            </div>
+            <div class="icon-placeholder"><i class="fas fa-chart-pie"></i> Importante: las particiones aparecen en física estadística, teoría de representaciones y algoritmos de particionamiento.</div>
+        </div>
+    </div>
+
+    <div id="mod-exponencial" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">5</div>
+            <i class="fas fa-chart-line"></i>
+            <h2>Función Generatriz Exponencial (EGF)</h2>
+        </div>
+        <div class="modulo-body">
+            <p>Para sucesiones donde el orden de los elementos importa (permutaciones, estructuras etiquetadas), se define la <strong>EGF</strong>:</p>
+            <div class="formula-card">$$ \widehat{A}(x) = \sum_{n=0}^{\infty} a_n \frac{x^n}{n!} = a_0 + a_1\frac{x}{1!} + a_2\frac{x^2}{2!} + a_3\frac{x^3}{3!} + \cdots $$</div>
+            <div class="grid-2col">
+                <div class="ejemplo-box">
+                    <h3>✅ Ejemplo: $a_n = 1$ (sucesión constante)</h3>
+                    <div class="formula-card">$$ \sum_{n\ge0} \frac{x^n}{n!} = e^x $$</div>
+                    <p>Coeficientes $a_n=1$ representados por la función exponencial.</p>
+                </div>
+                <div class="ejemplo-box">
+                    <h3>✅ Ejemplo: $a_n = n$ (naturales)</h3>
+                    <div class="formula-card">$$ \sum_{n\ge0} n\frac{x^n}{n!} = \sum_{n\ge1}\frac{x^n}{(n-1)!} = x e^x $$</div>
+                    <p>La EGF simplifica drásticamente, a diferencia de la OGF que era $\frac{x}{(1-x)^2}$.</p>
+                </div>
+            </div>
+            <p><strong>Aplicaciones:</strong> Números de Bell, números de Stirling, conteo de permutaciones, procesos estocásticos y análisis combinatorio de estructuras etiquetadas.</p>
+            <div class="icon-placeholder"><i class="fas fa-chart-area"></i> La EGF convierte el producto de estructuras etiquetadas en producto de EGFs, regla fundamental en combinatoria analítica.</div>
+        </div>
+    </div>
+
+    <div id="mod-operador" class="modulo-card">
+        <div class="modulo-header">
+            <div class="modulo-num">6</div>
+            <i class="fas fa-calculator"></i>
+            <h2>Operador de suma $[x^n]$</h2>
+        </div>
+        <div class="modulo-body">
+            <p>El operador $[x^n] A(x)$ denota el coeficiente de $x^n$ en el desarrollo en serie de $A(x)$. Es la herramienta fundamental para recuperar la sucesión original y resolver ecuaciones funcionales.</p>
+            <div class="grid-2col">
+                <div class="ejemplo-box">
+                    <h4>🔹 Ejemplo básico</h4>
+                    <p>Sea $A(x)=\frac{1}{1-x} = \sum_{n\ge0}x^n$, entonces $[x^5]A(x)=1$.</p>
+                    <p>Para $A(x)=\frac{x}{(1-x)^2} = \sum_{n\ge 1}n x^n$, tenemos $[x^n]A(x)=n$.</p>
+                </div>
+                <div class="ejemplo-box">
+                    <h4>🔹 Coeficiente binomial generalizado</h4>
+                    <div class="formula-card">$$ [x^n] \frac{1}{(1-x)^k} = \binom{n+k-1}{k-1} $$</div>
+                    <p>Esta identidad es clave en combinatoria y permite resolver recurrencias de orden superior.</p>
+                </div>
+            </div>
+            <hr>
+            <div class="icon-placeholder"><i class="fas fa-hand-pointer"></i> El operador de suma convierte problemas de extracción en un cálculo sistemático, usado en el <strong>método de coeficientes</strong> y en la demostración de identidades combinatorias.</div>
+        </div>
+    </div>
+
+    <!-- Bloque profesional adicional -->
+    <div style="background: linear-gradient(115deg, #eef2ff, #ffffff); border-radius: 1.5rem; padding: 1.5rem; border: 1px solid #b9d0f0; margin-top: 1rem;">
+        <div style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+            <i class="fas fa-chalkboard" style="font-size: 2.5rem; color: #2563eb;"></i>
+            <div>
+                <h3 style="color: #0f172a;">Aplicaciones profesionales</h3>
+                <p>Las funciones generatrices son pilar en: análisis de algoritmos (complejidad promedio de Quicksort), teoría de códigos, probabilidad (funciones generatrices de momentos), bioinformática (contar estructuras de ARN) y física matemática.</p>
+                <div class="badge-mod"><i class="fas fa-code"></i> Implementación simbólica en sistemas CAS (Mathematica, SymPy)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-copyright"></i> 2025 Blog Educativo · Página oficial del grupo 6 - Semestre IV</p>
+    <p>Desarrollado por Slashdog29 — Contenido matemático riguroso, diseño modular profesional con menú estático</p>
+    <a href="#" class="btn-footer"><i class="fas fa-arrow-up"></i> Volver al inicio</a>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">Material de apoyo para el curso de Matemática Discreta y Combinatoria | Funciones Generatrices</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll('.modulo-card');
+    const navLinks = document.querySelectorAll('.modulo-menu a');
+
+    function changeActiveLink() {
+        let current = '';
+        const scrollPos = window.scrollY + 100; 
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1); // quitar #
+            if (href === current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', changeActiveLink);
+    window.addEventListener('load', changeActiveLink);
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, null, targetId);
+            }
+        });
+    });
+</script>
+</body>
+</html>
